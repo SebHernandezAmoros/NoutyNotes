@@ -3,7 +3,7 @@ import type { WorkspaceAssets, WorkspaceStorage, WorkspaceStorageIssue, Workspac
 import { isValidAssetRef, isValidId } from '@noutynotes/domain';
 import type { AssetRef, Workspace, WorkspaceId } from '@noutynotes/domain';
 
-import { parseWorkspace, serializeWorkspace } from './workspace-codec';
+import { parseWorkspace, serializeWorkspace, WORKSPACE_README } from './workspace-codec';
 import type { TextFiles } from './text-files';
 
 /** Acceso de bajo nivel a un paquete, apto para File System Access y dobles de prueba. */
@@ -28,7 +28,7 @@ const DELETED = '.nouty-deleted';
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
 const managedPath = (path: string): boolean => path === MANIFEST || path === '.nouty/layout.yaml'
-  || path === '.nouty/relations.yaml' || path === '.nouty/trash.yaml' || path === '.nouty/archive.yaml' || /^cards\/[a-z0-9_-]+\.md$/.test(path)
+  || path === '.nouty/relations.yaml' || path === '.nouty/trash.yaml' || path === '.nouty/archive.yaml' || path === WORKSPACE_README || /^cards\/[a-z0-9_-]+\.md$/.test(path)
   || /^boards\/[a-z0-9_-]+\.md$/.test(path);
 
 export interface Transaction {
