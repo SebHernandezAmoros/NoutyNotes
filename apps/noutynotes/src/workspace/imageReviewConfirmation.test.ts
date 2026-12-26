@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { applyReviewedImagePurpose, RichTextImageNode } from './RichTextImageNode.web';
 
 vi.mock('@noutynotes/ui', () => ({ useTheme: () => ({ theme: { colors: {} } }) }));
+// El nodo se prueba sin renderizar: el visor de recursos arrastra React Native, que Vitest no puede interpretar.
+vi.mock('./ContentResources', () => ({ useContentResources: () => null }));
 afterEach(() => vi.restoreAllMocks());
 const image: RichTextImage = { type: 'image', assetRef: 'assets/images/one.png' as RichTextImage['assetRef'], alt: 'Conservada', caption: [{ type: 'text', text: 'Leyenda' }], captionPolicy: 'explicit', accessibilityIntent: 'pending', size: 'medium' };
 function fixture() {
