@@ -10,6 +10,8 @@ NoutyNotes es un espacio visual para organizar notas, imágenes, documentos y re
 
 **[Abrir la demo](https://sebhernandezamoros.github.io/NoutyNotes/)** · [Funcionalidades](#qué-se-puede-hacer) · [Estado](#estado) · [Arquitectura](#arquitectura) · [Ejecutar](#ejecutar) · [Validar](#validar)
 
+![Tablero de NoutyNotes con la plantilla Game Design Document](assets/readme/tablero.jpg)
+
 ## Aspectos técnicos
 
 - **Local-first.** Un proyecto es una carpeta o un ZIP con YAML, archivos `.md` y assets. El formato está versionado y las versiones anteriores se conservan.
