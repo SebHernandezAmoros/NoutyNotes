@@ -35,6 +35,6 @@ describe('N1: contrato independiente de leyenda e intención por imagen', () => 
 
   it('no permite etiquetar datos nuevos como v1 ni aceptar versiones futuras', () => {
     expect(validateRichTextDocument(document({ captionPolicy: 'explicit' }, 1)).ok).toBe(false);
-    expect(validateRichTextDocument(document({}, 3)).ok).toBe(false);
+    expect(validateRichTextDocument(document({}, 5)).ok).toBe(false);
   });
 });
