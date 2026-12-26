@@ -32,7 +32,7 @@ describe('N1: HTML v2 sin degradar el formato histórico', () => {
   it('C06/C07 rechaza discriminantes desconocidos, versión futura y atributos v2 en envoltura v1', () => {
     const html = '<figure data-nouty-image-caption-policy="explicit"><img alt="" src="assets/images/plano.png"></figure>';
     expect(parseRichTextHtml(html, 1).ok).toBe(false);
-    expect(parseRichTextHtml(html, 3).ok).toBe(false);
+    expect(parseRichTextHtml(html, 5).ok).toBe(false);
     expect(parseRichTextHtml(html.replace('explicit', 'legacy'), 2).ok).toBe(false);
     expect(parseRichTextHtml(html.replace('caption-policy="explicit"', 'accessibility-intent="unknown"'), 2).ok).toBe(false);
   });
