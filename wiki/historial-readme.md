@@ -1,4 +1,6 @@
-# NoutyNotes
+# Historial del README de NoutyNotes
+
+> Copia completa del README principal hasta diciembre de 2026, conservada sin recortes. Es un registro histórico: algunas secciones describen fases ya superadas o se contradicen entre sí. El estado vigente está en el [README principal](../README.md).
 
 **Un lugar para tus ideas.**
 
@@ -103,7 +105,7 @@ NoutyNotes es un proyecto de espacio visual para organizar notas enriquecidas, i
 
 El icono de la app y el favicon ya usan el símbolo NoutyNotes; ver el nuevo icono en Android requiere una compilación e instalación nativa nueva. El workspace sigue siendo un prototipo; las mejoras siguientes están planificadas en `Docs/design/workspace-ux-v2-plan.md` (documentación local).
 
-![Pantalla inicial de NoutyNotes en tema claro](assets/readme/home-light.png)
+![Pantalla inicial de NoutyNotes en tema claro](../assets/readme/home-light.png)
 
 ## Estado actual
 
@@ -199,7 +201,7 @@ Para revisar la fase 8 en Chromium sobre `localhost`, crear una carpeta vacía d
 
 **Validación local registrada el 24 de septiembre de 2026 (fase 7):** lint y tipos correctos; 783 pruebas unitarias, de integración y de contrato; 19 pruebas web correctas en desarrollo y 19 en el export de Pages (3 casos se omiten a propósito en el perfil móvil), con capturas idénticas entre ambos; export de Pages, export web y bundle Android correctos. Estos resultados no equivalen a ejecución nativa Android.
 
-El [workflow de GitHub Actions](.github/workflows/ci.yml) está preparado para ejecutar las comprobaciones en pushes y pull requests. Su ejecución remota todavía no se ha verificado.
+El [workflow de GitHub Actions](../.github/workflows/ci.yml) está preparado para ejecutar las comprobaciones en pushes y pull requests. Su ejecución remota todavía no se ha verificado.
 
 **Revisar la fase 9 a mano:**
 1. En Firefox o en un navegador móvil (o en Chromium, abriendo la app antes de elegir carpeta), usar «Importar un ZIP» con un ZIP exportado por NoutyNotes o con una carpeta v1 comprimida.
@@ -210,7 +212,7 @@ El [workflow de GitHub Actions](.github/workflows/ci.yml) está preparado para e
 
 ## GitHub Pages
 
-La configuración para publicar esta demo inicial está en [Deploy GitHub Pages](.github/workflows/pages.yml). El usuario confirmó la carga de la demo mediante una captura el 23 de septiembre de 2026 en `https://SebHernandezAmoros.github.io/NoutyNotes/`. Esa versión muestra una sola columna en escritorio. La causa se reprodujo y corrigió localmente: el HTML estático se genera sin conocer el ancho de la ventana y la hidratación conservaba sus estilos compactos. La pantalla ahora usa una medida compatible con la hidratación. Las pruebas locales comparan desarrollo y export con el mismo viewport y tema. El sitio público cambiará al publicar esta corrección.
+La configuración para publicar esta demo inicial está en [Deploy GitHub Pages](../.github/workflows/pages.yml). El usuario confirmó la carga de la demo mediante una captura el 23 de septiembre de 2026 en `https://SebHernandezAmoros.github.io/NoutyNotes/`. Esa versión muestra una sola columna en escritorio. La causa se reprodujo y corrigió localmente: el HTML estático se genera sin conocer el ancho de la ventana y la hidratación conservaba sus estilos compactos. La pantalla ahora usa una medida compatible con la hidratación. Las pruebas locales comparan desarrollo y export con el mismo viewport y tema. El sitio público cambiará al publicar esta corrección.
 
 El workflow instala con pnpm, ejecuta lint/tipos/tests, exporta con la ruta base `/NoutyNotes` y comprueba el resultado en escritorio y móvil antes de publicarlo. Los pushes a `main` publican automáticamente; los pull requests hacia `main` solo construyen y validan. También puede iniciarse manualmente desde Actions en `main`.
 
@@ -250,7 +252,7 @@ tests/                 Smoke web (Chromium y Firefox), contratos, integración y
 assets/readme/         Capturas propias para esta documentación
 ```
 
-Están activos la app, el paquete UI, el dominio y `@noutynotes/storage` (YAML, Markdown heredado, HTML seguro v1 y adaptadores); la app usa application y el dominio, y su raíz de composición usa `ArchiveStorage` para los espacios del navegador (memoria más ZIP) o `FolderStorage` al seleccionar una carpeta. El export web registra un service worker mínimo para arrancar sin conexión tras una primera visita. El dominio no depende de React, Expo, filesystem, red ni almacenamiento, y no genera identificadores ni fechas. Las tarjetas pertenecen al workspace; los boards las muestran por referencia, así que una tarjeta puede aparecer en varios. Las posiciones se guardan aparte, en unidades de grilla, y las relaciones no dependen de ellas. Las plantillas son solo datos. Ver [el README del dominio](packages/domain/README.md). Storage depende del API público del dominio y application, de `yaml`, de `zod` y de `fflate` (ZIP); el dominio no depende de storage. `@noutynotes/application` define el puerto `WorkspaceStorage` y los casos de uso, y solo depende del dominio. Ver [application](packages/application/README.md).
+Están activos la app, el paquete UI, el dominio y `@noutynotes/storage` (YAML, Markdown heredado, HTML seguro v1 y adaptadores); la app usa application y el dominio, y su raíz de composición usa `ArchiveStorage` para los espacios del navegador (memoria más ZIP) o `FolderStorage` al seleccionar una carpeta. El export web registra un service worker mínimo para arrancar sin conexión tras una primera visita. El dominio no depende de React, Expo, filesystem, red ni almacenamiento, y no genera identificadores ni fechas. Las tarjetas pertenecen al workspace; los boards las muestran por referencia, así que una tarjeta puede aparecer en varios. Las posiciones se guardan aparte, en unidades de grilla, y las relaciones no dependen de ellas. Las plantillas son solo datos. Ver [el README del dominio](../packages/domain/README.md). Storage depende del API público del dominio y application, de `yaml`, de `zod` y de `fflate` (ZIP); el dominio no depende de storage. `@noutynotes/application` define el puerto `WorkspaceStorage` y los casos de uso, y solo depende del dominio. Ver [application](../packages/application/README.md).
 
 ## Plan de trabajo
 
@@ -273,4 +275,4 @@ La planificación detallada y la bitácora de trabajo se mantienen localmente en
 
 ## Licencia
 
-[MIT](LICENSE).
+[MIT](../LICENSE).
